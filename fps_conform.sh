@@ -70,8 +70,10 @@ function CONVERT_AUD() {
 	echo "$MSG_NOTICE Starting audio conversion"
 	local channels
 	local layout
+	local bitrate_kbps
 
 	channels=$(ffprobe -show_entries stream=channels -select_streams a:0 -of compact=p=0:nk=1 -v 0 "$1")
+	bitrate_kbps=$((channels * 64))
 
 	if [[ $channels == "8" ]]; then
 		layout="7.1"
@@ -81,7 +83,8 @@ function CONVERT_AUD() {
 		layout="stereo"
 	fi
 
-	ffmpeg -y -v error -i "$1" -c:a libopus -b:a 128k -filter:a "atempo=$TEMPO,aformat=channel_layouts=$layout" -vn "$AUD_TMP/$OUTPUT_FILE"
+	ffmpeg -y -v error -i "$1" -c:a libopus -b:a "${bitrate_kbps}k" \
+		-filter:a "atempo=$TEMPO,aformat=channel_layouts=$layout" -vn "$AUD_TMP/$OUTPUT_FILE"
 }
 
 # Convert subtitles to desired length

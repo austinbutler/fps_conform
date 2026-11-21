@@ -85,7 +85,7 @@
               entry = "${pkgs.python3Packages.pre-commit-hooks}/bin/mixed-line-ending --fix=lf";
               types = [ "text" ];
             };
-            nixfmt-rfc-style.enable = true;
+            nixfmt.enable = true;
             nil.enable = true;
             prettier = {
               enable = true;
@@ -116,8 +116,8 @@
             git
             just
             mkvtoolnix-cli
-            nixfmt-rfc-style
-            nodePackages.prettier
+            nixfmt
+            prettier
             perl
             pre-commit
             shellcheck
