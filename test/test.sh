@@ -18,6 +18,7 @@ if (("$AUDIO_CHANNELS_IN" != 2)); then
 	exit 1
 fi
 
+rm -f "$CONFORMED_FILE"
 ./fps_conform.sh test 25
 
 FPS_OUT=$(ffprobe -v error -of default=noprint_wrappers=1:nokey=1 -select_streams v:0 -show_entries stream=r_frame_rate "$CONFORMED_FILE")
@@ -40,3 +41,10 @@ if (("$AUDIO_CHANNELS_OUT" != 2)); then
 	echo "[ERROR] Expected 2 audio channels in converted file"
 	exit 1
 fi
+
+if ./fps_conform.sh test 25 2>/dev/null; then
+	echo "[ERROR] Expected script to refuse overwriting existing output without --force"
+	exit 1
+fi
+
+./fps_conform.sh --force test 25
